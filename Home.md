@@ -1,0 +1,63 @@
+GdprDump is a tool written in PHP that can be used to create anonymized database dumps.
+
+## Prerequisites
+
+### PHP
+
+| **GdprDump Version** | **PHP Requirement** | Maintained? |
+| --- | --- | --- |
+| 4.x (latest) | \>= 8.1 | Yes |
+| 3.x | \>= 7.4 | No |
+| 2.x | \>= 7.3 | No |
+| 1.x | \>= 7.0 | No |
+
+### MySQL
+
+This tool is compatible with MySQL databases.
+It was tested with the following databases:
+
+- MySQL
+- MariaDB
+- Percona
+
+## Installation
+
+**Phar File (recommended)**
+
+A phar file is available for downloading in the [releases section](https://github.com/Smile-SA/gdpr-dump/releases).
+This is the recommended way to install this application.
+
+To fetch the latest version:
+
+```
+wget https://github.com/Smile-SA/gdpr-dump/releases/latest/download/gdpr-dump.phar
+chmod +x gdpr-dump.phar
+./gdpr-dump.phar --version
+```
+
+**With Composer**
+
+It can be installed with the following command:
+
+```
+composer create-project --no-dev --prefer-dist smile/gdpr-dump
+```
+
+## How To Use
+
+The following command generates a database dump:
+
+```
+./gdpr-dump.phar <config_file>...
+```
+
+Arguments:
+
+- config_file: path(s) to a [YAML configuration file](Configuration-File).
+
+By default, the dump is sent to the standard output of the terminal (same behavior as mysqldump).
+This behavior can be changed in the configuration file, as [documented here](Configuration-File#dump-settings).
+
+## Examples
+
+You can find a configuration file example [here](../blob/main/app/config/example.yaml) (dumps a Magento database).
