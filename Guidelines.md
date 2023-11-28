@@ -21,9 +21,9 @@ If the database to dump has very large tables, it is recommended to use the [tab
 ## Security
 
 If you want to share your configuration file, don't include the database credentials.
-Instead, use [environment variables](Configuration-File#environment-variables):
+Instead, use [environment variables](Configuration-File#environment-variables).
 
-Example:
+For example:
 
 ```yaml
 database:
