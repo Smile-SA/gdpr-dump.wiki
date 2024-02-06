@@ -252,11 +252,8 @@ tables:
                 condition: '{{another_column}} !== null'
 ```
 
-The converter is disabled when the condition is evaluated to false.
-The filter is a PHP expression.
-Variables must be encapsed by double brackets.
-
-The available variables are the columns of the table.
+The condition must be a PHP expression.
+Column values can be specified with double brackets.
 For example, if the table has a `id` column, the `{{id}}` variable will be available.
 
 ### Skipping Data Conversion
