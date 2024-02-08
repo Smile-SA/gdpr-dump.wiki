@@ -143,7 +143,7 @@ tables:
         order_by: 'sku, entity_id desc'
 ```
 
-How to define a filter:
+How to define filters:
 
 ```yaml
 tables:
@@ -169,14 +169,25 @@ Available filter operators:
 - `in` (value must be an array)
 - `notIn` (value must be an array)
 
-To use an expression, you can prefix the value by `expr:`:
+You can include SQL statements by prefixing the column or value by `expr:`.
+For example:
 
 ```yaml
 tables:
-    my_table:
+    quote:
         filters:
-            - ['updated_at', 'gt', 'expr: DATE_SUB(now(), INTERVAL 30 DAY)']
-            - ['website_id', 'eq', 'expr: (SELECT website_id FROM store_website WHERE name = "base")']
+            # Dump only recent quotes
+            - ['created_at', 'gt', 'expr: date_sub(now(), interval 60 day)']
+```
+
+This syntax can also be used to implement OR conditions:
+
+```yaml
+tables:
+    sales_order:
+        filters:
+            # Dump only recent orders or orders with specific emails
+            - ['entity_id', 'in', 'expr: select entity_id from sales_order where updated_at > date_sub(now(), interval 60 day) or email like "%@acme.fr"']
 ```
 
 ### Filter Propagation
