@@ -28,7 +28,7 @@ Available parameters:
 | **charset** | N | | Charset to use. |
 | **unix_socket** | N | | Name of the socket to use. |
 | **driver** | N | `'pdo_mysql'` | Database driver. Only `pdo_mysql` is supported as of now. |
-| **driver_options** | N | `{}` | An list of [PDO settings](https://www.php.net/manual/en/ref.pdo-mysql.php#pdo-mysql.constants). |
+| **driver_options** | N | `{}` | A list of [PDO settings](https://www.php.net/manual/en/ref.pdo-mysql.php#pdo-mysql.constants). |
 
 ## Dump Settings
 
