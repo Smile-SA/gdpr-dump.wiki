@@ -1,6 +1,14 @@
 ## Migration Guidelines
 
-GdprDump 2.1.0 introduced the following changes to the config file syntax:
+### Upgrading to 4.0
+
+No breaking changes, but since version 4.2.0, the parameter `filters` is deprecated.
+It will be removed in the next major version.
+Use the parameter `where` instead.
+
+### Upgrading to 3.0
+
+Breaking changes:
 
 - The following converters were renamed:
     - `randomizeDate` -> `randomDate`
@@ -9,8 +17,6 @@ GdprDump 2.1.0 introduced the following changes to the config file syntax:
     - `addSuffix` -> `appendText`
 - The `orderBy` parameter was renamed to `order_by`.
   This was the only parameter that didn't use snake case.
-
-The old converter names and the `orderBy` parameter are deprecated, and are no longer available in version 3.0.
 
 ## Performance
 
