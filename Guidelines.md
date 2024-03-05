@@ -39,11 +39,11 @@ database:
     name: '%env(DB_NAME)%'
 ```
 
-## Custom Tables
+## Anonymization
 
-If your project has custom tables with sensible data, your config file must declare [converters](Configuration-File#data-converters) that anonymize this data.
+If your database contains personal data, you can use [converters](Configuration-File#data-converters) to anonymize the data written to the dump file.
 
-Example of sensible data:
+Example of personal data:
 
 - email
 - username
