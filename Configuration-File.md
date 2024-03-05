@@ -117,7 +117,7 @@ Available properties:
 - `truncate`: whether to dump a table without any data (`true` or `false`).
 - `limit`: max number of rows to dump (must be greater than 0, otherwise it is ignored).
 - `order_by`: same as SQL (e.g. `name asc, id desc`).
-- `filters`: a list of filters to apply.
+- `where`: a where condition (e.g. `email like "%@acme.com"`).
 
 How to define a truncate:
 
@@ -143,51 +143,12 @@ tables:
         order_by: 'sku, entity_id desc'
 ```
 
-How to define filters:
+How to define a where condition:
 
 ```yaml
 tables:
     my_table:
-        filters:
-            - ['id', 'gt', 1000]
-            - ['sku', 'isNotNull']
-            - ['type', 'in', ['simple', 'configurable']]
-```
-
-Available filter operators:
-
-- `eq` (equal to)
-- `neq` (not equal to)
-- `gt` (greater than)
-- `lt` (less than)
-- `gte` (greater than or equal to)
-- `lte` (less than or equal to)
-- `like`
-- `notLike`
-- `isNull` (no value)
-- `isNotNull` (no value)
-- `in` (value must be an array)
-- `notIn` (value must be an array)
-
-You can include SQL statements by prefixing the column or value by `expr:`.
-For example:
-
-```yaml
-tables:
-    quote:
-        filters:
-            # Dump only recent quotes
-            - ['created_at', 'gt', 'expr: date_sub(now(), interval 60 day)']
-```
-
-This syntax can also be used to implement OR conditions:
-
-```yaml
-tables:
-    sales_order:
-        filters:
-            # Dump only recent orders or orders with specific emails
-            - ['entity_id', 'in', 'expr: select entity_id from sales_order where updated_at > date_sub(now(), interval 60 day) or email like "%@acme.fr"']
+        where: 'email like "%@acme.com" or created_at > date_sub(now(), interval 55 day)'
 ```
 
 ### Filter Propagation
@@ -400,15 +361,14 @@ variables:
     lastname_attribute_id: 'select attribute_id from eav_attribute where attribute_code = "lastname" and entity_type_id = 1'
 ```
 
-It can then be used in query filters and converter conditions.
+It can then be used in table filters and converter conditions.
 
-Using variables in query filters:
+Using variables in table filters:
 
 ```yaml
 tables:
     my_table:
-        filters:
-            - ['attribute_id', 'eq', 'expr: @firstname_attribute_id']
+        where: 'attribute_id = @firstname_attribute_id'
 ```
 
 Using variables in converter conditions:
@@ -441,7 +401,7 @@ It is possible to unset values that were declared in a parent config file, by se
 
 **Warning**: setting a value to `null` is only allowed if it is already defined in a parent config file.
 
-Example - removing the whole config of a table (converters, filters, limit...):
+Example - removing the whole config of a table (converters, filters...):
 
 ```yaml
 extends: 'magento2'
