@@ -48,12 +48,16 @@ composer create-project --no-dev --prefer-dist smile/gdpr-dump
 The following command generates a database dump:
 
 ```
-./gdpr-dump.phar <config_file>...
+./gdpr-dump.phar config.yaml > dump.sql
 ```
 
 Arguments:
 
-- config_file: path(s) to a [YAML configuration file](Configuration-File).
+- config_file: path to a [YAML configuration file](Configuration-File).
+
+Options:
+
+- `-v`: displays a progress bar to stderr
 
 By default, the dump is sent to the standard output of the terminal (same behavior as mysqldump).
 This behavior can be changed in the configuration file, as [documented here](Configuration-File#dump-settings).
