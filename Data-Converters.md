@@ -1,5 +1,79 @@
 This section lists all data converters that can be specified in the YAML configuration file.
 
+## Randomizers
+
+These converters replace parts of the input value with random characters.
+For example, the `randomizeNumber` converter replaces all numeric characters with random numbers.
+
+Only non-empty values are processed.
+
+### [randomizeText](../blob/main/src/Converter/Randomizer/RandomizeText.php)
+
+Converts all characters to random alphanumeric characters.
+
+For example, one of the possible convertions for "john_doe" is "vO7s2pJx".
+
+Parameters:
+
+| Name | Required | Default | Description |
+| --- | --- | --- | --- |
+| **min_length** | N | `3` | The minimum length of the generated value (when not empty). |
+| **replacements** | N | [Check here](../blob/main/src/Converter/Randomizer/RandomizeText.php) | A string that contains the replacement characters. |
+
+Example:
+
+```yaml
+tables:
+    my_table:
+        converters:
+            my_column:
+                converter: 'randomizeText'
+```
+
+### [randomizeEmail](../blob/main/src/Converter/Randomizer/RandomizeEmail.php)
+
+Applies the following transformations on the input value:
+
+- Applies the `randomizeText` converter on the username part.
+- Replaces the domain (if any) by a safe one.
+
+For example, one of the possible conversions for "user1@gmail.com" is "Jv4oq@example.org".
+
+Parameters:
+
+| Name | Required | Default | Description |
+| --- | --- | --- | --- |
+| **domains** | N | `['example.com', 'example.net', 'example.org']` | A list of email domains. |
+| **min_length** | N | `3` | The minimum length of the generated username (when not empty). |
+| **replacements** | N | [Check here](../blob/main/src/Converter/Randomizer/RandomizeText.php) | A string that contains the replacement characters. |
+
+Example:
+
+```yaml
+tables:
+    my_table:
+        converters:
+            my_column:
+                converter: 'randomizeEmail'
+```
+
+### [randomizeNumber](../blob/main/src/Converter/Randomizer/RandomizeNumber.php)
+
+Converts all numeric characters to random numbers.
+Other characters are not modified.
+
+For example, one of the possible conversions for "number_123456" is "number_086714"
+
+Example:
+
+```yaml
+tables:
+    my_table:
+        converters:
+            my_column:
+                converter: 'randomizeNumber'
+```
+
 ## Anonymizers
 
 These converters anonymize an input value.
@@ -126,80 +200,6 @@ tables:
         converters:
             my_column:
                 converter: 'anonymizeDateTime'
-```
-
-## Randomizers
-
-These converters replace parts of the input value with random characters.
-For example, the `randomizeNumber` converter replaces all numeric characters with random numbers.
-
-Only non-empty values are processed.
-
-### [randomizeText](../blob/main/src/Converter/Randomizer/RandomizeText.php)
-
-Converts all characters to random alphanumeric characters.
-
-For example, one of the possible convertions for "john_doe" is "vO7s2pJx".
-
-Parameters:
-
-| Name | Required | Default | Description |
-| --- | --- | --- | --- |
-| **min_length** | N | `3` | The minimum length of the generated value (when not empty). |
-| **replacements** | N | [Check here](../blob/main/src/Converter/Randomizer/RandomizeText.php) | A string that contains the replacement characters. |
-
-Example:
-
-```yaml
-tables:
-    my_table:
-        converters:
-            my_column:
-                converter: 'randomizeText'
-```
-
-### [randomizeEmail](../blob/main/src/Converter/Randomizer/RandomizeEmail.php)
-
-Applies the following transformations on the input value:
-
-- Applies the `randomizeText` converter on the username part.
-- Replaces the domain (if any) by a safe one.
-
-For example, one of the possible conversions for "user1@gmail.com" is "Jv4oq@example.org".
-
-Parameters:
-
-| Name | Required | Default | Description |
-| --- | --- | --- | --- |
-| **domains** | N | `['example.com', 'example.net', 'example.org']` | A list of email domains. |
-| **min_length** | N | `3` | The minimum length of the generated username (when not empty). |
-| **replacements** | N | [Check here](../blob/main/src/Converter/Randomizer/RandomizeText.php) | A string that contains the replacement characters. |
-
-Example:
-
-```yaml
-tables:
-    my_table:
-        converters:
-            my_column:
-                converter: 'randomizeEmail'
-```
-
-### [randomizeNumber](../blob/main/src/Converter/Randomizer/RandomizeNumber.php)
-
-Converts all numeric characters to random numbers.
-Other characters are not modified.
-
-For example, one of the possible conversions for "number_123456" is "number_086714"
-
-Example:
-
-```yaml
-tables:
-    my_table:
-        converters:
-            my_column:
-                converter: 'randomizeNumber'
 ```
 
 ## Generators
