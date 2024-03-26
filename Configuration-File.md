@@ -438,23 +438,3 @@ tables:
             email:
                 disabled: true
 ```
-
-### Version-specific Configuration
-
-The `if_version` property allows to define configuration that will be read only if the version of your application matches a requirement.
-
-Syntax:
-
-```yaml
-if_version:
-    '>=1.0.0 <1.1.0':
-        # version-specific config here (e.g. tables)
-```
-
-The application version can be defined with the `version` parameter, as explained earlier in this documentation.
-
-The `version` parameter becomes mandatory if the `requiresVersion` parameter is defined and set to `true`.
-The [magento2 template](../blob/main/app/config/templates/magento2.yaml) uses that feature.
-
-There is little point to use this feature in your custom configuration file(s).
-It is mainly used to provide default config templates that are compatible with all versions of a framework.
