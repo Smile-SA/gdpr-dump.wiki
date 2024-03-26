@@ -18,17 +18,17 @@ Other parameters are optional.
 
 Available parameters:
 
-| Parameter | Required | Default | Description |
-| --- | --- | --- | --- |
-| **name** | Y | | Database name. |
-| **user** | N | `'root'` | Database user. |
-| **password** | N | | Database password. |
-| **host** | N | `'localhost'` | Database host. |
-| **port** | N | | Database port. |
-| **charset** | N | | Charset to use. |
-| **unix_socket** | N | | Name of the socket to use. |
-| **driver** | N | `'pdo_mysql'` | Database driver. Only `pdo_mysql` is supported as of now. |
-| **driver_options** | N | `{}` | A list of [PDO settings](https://www.php.net/manual/en/ref.pdo-mysql.php#pdo-mysql.constants). |
+| Parameter | Required | Type | Default | Description |
+| --- | --- | --- | --- | --- |
+| **name** | Y | string | | Database name. |
+| **user** | N | string | `'root'` | Database user. |
+| **password** | N | string | | Database password. |
+| **host** | N | string | `'localhost'` | Database host. |
+| **port** | N | int | | Database port. |
+| **charset** | N | string | | Charset to use. |
+| **unix_socket** | N | string | | Name of the socket to use. |
+| **driver** | N | string | `'pdo_mysql'` | Database driver. Only `pdo_mysql` is supported as of now. |
+| **driver_options** | object | string | `{}` | A list of [PDO settings](https://www.php.net/manual/en/ref.pdo-mysql.php#pdo-mysql.constants). |
 
 ## Dump Settings
 
@@ -46,33 +46,33 @@ If no output was provided, the dump is outputted to the default stdout.
 
 Available settings:
 
-| Parameter | Default | Description |
-| --- | --- | --- |
-| **output** | `'php://stdout'` | Dump output. If a relative path is specified, it is relative to the current working directory.<br><br>A date format can be specified using curly brackets, e.g. `{Y-m-d}`. |
-| **add_drop_database** | `false` | [MySQL documentation](https://dev.mysql.com/doc/refman/8.0/en/mysqldump.html#option_mysqldump_add-drop-database) |
-| **add_drop_table** | `true` | [MySQL documentation](https://dev.mysql.com/doc/refman/8.0/en/mysqldump.html#option_mysqldump_add-drop-table) |
-| **add_drop_trigger** | `true` | [MySQL documentation](https://dev.mysql.com/doc/refman/8.0/en/mysqldump.html#option_mysqldump_add-drop-trigger) |
-| **add_locks** | `true` | [MySQL documentation](https://dev.mysql.com/doc/refman/8.0/en/mysqldump.html#option_mysqldump_add-locks) |
-| **complete_insert** | `false` | [MySQL documentation](https://dev.mysql.com/doc/refman/8.0/en/mysqldump.html#option_mysqldump_complete-insert) |
-| **compress** | `'none'` | `none`, `gzip` (.gz file extension), `bzip2` (.bz2 file extension). |
-| **default_character_set** | `'utf8'` | `utf8` (default, compatible option), `utf8mb4` (for full utf8 compliance). |
-| **disable_keys** | `true` | [MySQL documentation](https://dev.mysql.com/doc/refman/8.0/en/mysqldump.html#option_mysqldump_disable-keys) |
-| **events** | `false` | [MySQL documentation](https://dev.mysql.com/doc/refman/8.0/en/mysqldump.html#option_mysqldump_events) |
-| **extended_insert** | `true` | [MySQL documentation](https://dev.mysql.com/doc/refman/8.0/en/mysqldump.html#option_mysqldump_extended-insert) |
-| **hex_blob** | `false` | [MySQL documentation](https://dev.mysql.com/doc/refman/8.0/en/mysqldump.html#option_mysqldump_hex-blob) |
-| **init_commands** | `[]` | Queries executed after the connection is established. |
-| **insert_ignore** | `false` | [MySQL documentation](https://dev.mysql.com/doc/refman/8.0/en/mysqldump.html#option_mysqldump_insert-ignore) |
-| **lock_tables** | `false` | [MySQL documentation](https://dev.mysql.com/doc/refman/8.0/en/mysqldump.html#option_mysqldump_lock-tables) |
-| **net_buffer_length** | `1000000` | [MySQL documentation](https://dev.mysql.com/doc/refman/8.0/en/mysqldump.html#option_mysqldump_net-buffer-length) |
-| **no_autocommit** | `true` | Option to disable autocommit (faster inserts, no problems with index keys). |
-| **no_create_info** | `false` | [MySQL documentation](https://dev.mysql.com/doc/refman/8.0/en/mysqldump.html#option_mysqldump_no-create-info) |
-| **routines** | `false` | [MySQL documentation](https://dev.mysql.com/doc/refman/8.0/en/mysqldump.html#option_mysqldump_routines) |
-| **single_transaction** | `true` | [MySQL documentation](https://dev.mysql.com/doc/refman/8.0/en/mysqldump.html#option_mysqldump_single-transaction) |
-| **skip_comments** | `false` | [MySQL documentation](https://dev.mysql.com/doc/refman/8.0/en/mysqldump.html#option_mysqldump_comments) |
-| **skip_definer** | `false` | [MySQL documentation](https://dev.mysql.com/doc/refman/8.0/en/mysqlpump.html#option_mysqlpump_skip-definer) |
-| **skip_dump_date** | `false` | [MySQL documentation](https://dev.mysql.com/doc/refman/8.0/en/mysqldump.html#option_mysqldump_dump-date) |
-| **skip_triggers** | `false` | [MySQL documentation](https://dev.mysql.com/doc/refman/8.0/en/mysqldump.html#option_mysqldump_triggers) |
-| **skip_tz_utc** | `false` | [MySQL documentation](https://dev.mysql.com/doc/refman/8.0/en/mysqldump.html#option_mysqldump_tz-utc) |
+| Parameter | Type | Default | Description |
+| --- | --- | --- | --- |
+| **output** | string | `'php://stdout'` | Dump output. If a relative path is specified, it is relative to the current working directory.<br><br>A date format can be specified using curly brackets, e.g. `{Y-m-d}`. |
+| **add_drop_database** | bool | `false` | [MySQL documentation](https://dev.mysql.com/doc/refman/8.0/en/mysqldump.html#option_mysqldump_add-drop-database) |
+| **add_drop_table** | bool | `true` | [MySQL documentation](https://dev.mysql.com/doc/refman/8.0/en/mysqldump.html#option_mysqldump_add-drop-table) |
+| **add_drop_trigger** | bool | `true` | [MySQL documentation](https://dev.mysql.com/doc/refman/8.0/en/mysqldump.html#option_mysqldump_add-drop-trigger) |
+| **add_locks** | bool | `true` | [MySQL documentation](https://dev.mysql.com/doc/refman/8.0/en/mysqldump.html#option_mysqldump_add-locks) |
+| **complete_insert** | bool | `false` | [MySQL documentation](https://dev.mysql.com/doc/refman/8.0/en/mysqldump.html#option_mysqldump_complete-insert) |
+| **compress** | string | `'none'` | `none`, `gzip` (.gz file extension), `bzip2` (.bz2 file extension). |
+| **default_character_set** | string | `'utf8'` | `utf8` (default, compatible option), `utf8mb4` (for full utf8 compliance). |
+| **disable_keys** | bool | `true` | [MySQL documentation](https://dev.mysql.com/doc/refman/8.0/en/mysqldump.html#option_mysqldump_disable-keys) |
+| **events** | bool | `false` | [MySQL documentation](https://dev.mysql.com/doc/refman/8.0/en/mysqldump.html#option_mysqldump_events) |
+| **extended_insert** | bool | `true` | [MySQL documentation](https://dev.mysql.com/doc/refman/8.0/en/mysqldump.html#option_mysqldump_extended-insert) |
+| **hex_blob** | bool | `false` | [MySQL documentation](https://dev.mysql.com/doc/refman/8.0/en/mysqldump.html#option_mysqldump_hex-blob) |
+| **init_commands** | array | `[]` | Queries executed after the connection is established. |
+| **insert_ignore** | bool | `false` | [MySQL documentation](https://dev.mysql.com/doc/refman/8.0/en/mysqldump.html#option_mysqldump_insert-ignore) |
+| **lock_tables** | bool | `false` | [MySQL documentation](https://dev.mysql.com/doc/refman/8.0/en/mysqldump.html#option_mysqldump_lock-tables) |
+| **net_buffer_length** | int | `1000000` | [MySQL documentation](https://dev.mysql.com/doc/refman/8.0/en/mysqldump.html#option_mysqldump_net-buffer-length) |
+| **no_autocommit** | bool | `true` | Option to disable autocommit (faster inserts, no problems with index keys). |
+| **no_create_info** | bool | `false` | [MySQL documentation](https://dev.mysql.com/doc/refman/8.0/en/mysqldump.html#option_mysqldump_no-create-info) |
+| **routines** | bool | `false` | [MySQL documentation](https://dev.mysql.com/doc/refman/8.0/en/mysqldump.html#option_mysqldump_routines) |
+| **single_transaction** | bool | `true` | [MySQL documentation](https://dev.mysql.com/doc/refman/8.0/en/mysqldump.html#option_mysqldump_single-transaction) |
+| **skip_comments** | bool | `false` | [MySQL documentation](https://dev.mysql.com/doc/refman/8.0/en/mysqldump.html#option_mysqldump_comments) |
+| **skip_definer** | bool | `false` | [MySQL documentation](https://dev.mysql.com/doc/refman/8.0/en/mysqlpump.html#option_mysqlpump_skip-definer) |
+| **skip_dump_date** | bool | `false` | [MySQL documentation](https://dev.mysql.com/doc/refman/8.0/en/mysqldump.html#option_mysqldump_dump-date) |
+| **skip_triggers** | bool | `false` | [MySQL documentation](https://dev.mysql.com/doc/refman/8.0/en/mysqldump.html#option_mysqldump_triggers) |
+| **skip_tz_utc** | bool | `false` | [MySQL documentation](https://dev.mysql.com/doc/refman/8.0/en/mysqldump.html#option_mysqldump_tz-utc) |
 
 ## Table Whitelist/Blacklist
 
@@ -96,6 +96,8 @@ The wildcard character `*` can be used in table names (e.g. `cache_*`).
 
 ## Table Filters
 
+### Filtering Values
+
 The configuration of each table must be specified in the `tables` parameter.
 
 ```yaml
@@ -108,16 +110,14 @@ tables:
 
 The wildcard character `*` can be used in table names (e.g. `cache_*`).
 
-### Filtering Values
-
-It is possible to filter the dumped data of any table.
-
 Available properties:
 
-- `truncate`: whether to dump a table without any data (`true` or `false`).
-- `limit`: max number of rows to dump (must be greater than 0, otherwise it is ignored).
-- `order_by`: same as SQL (e.g. `name asc, id desc`).
-- `where`: a where condition (e.g. `email like "%@acme.com"`).
+| Property | Type | Default | Description |
+| --- | --- | --- | --- |
+| **truncate** | bool | false | whether to dump a table without any data. |
+| **limit** | int | | max number of rows to dump (must be greater than 0, otherwise it is ignored). |
+| **order_by** | string | `''` | same as SQL (e.g. `name asc, id desc`). |
+| **where** | string | `''` | a where condition (e.g. `email like "%@acme.com"`). |
 
 How to define a truncate:
 
@@ -192,14 +192,14 @@ The key is the column name, the value is the converter definition.
 
 List of available properties:
 
-| Property | Required | Default | Description |
-| --- | --- | --- | --- |
-| **converter** | Y | | The identifier of a [data converter](Data-Converters). |
-| **condition** | N | `''` | A PHP expression that must evaluate to `true` or `false`. When a condition is set, the value is converted only if the expression evaluates to `true`. |
-| **parameters** | N | `{}` | e.g. `min` and `max` for `numberBetween`. Most converters don't accept any parameter. |
-| **unique** | N | `false` | Whether to generate only unique values. May result in a fatal error with converters that can't generate enough unique values. |
-| **cache_key** | N | `''` | The generated value will be used by all converters that use the same cache key. |
-| **disabled** | N | `false` | Can be used to disable a converter declared in a parent config file. |
+| Property | Required | Type | Default | Description |
+| --- | --- | --- | --- | --- |
+| **converter** | Y | string | | The identifier of a [data converter](Data-Converters). |
+| **condition** | N | string | `''` | A PHP expression that must evaluate to `true` or `false`. When a condition is set, the value is converted only if the expression evaluates to `true`. |
+| **parameters** | N | array | `{}` | e.g. `min` and `max` for `numberBetween`. Most converters don't accept any parameter. |
+| **unique** | N | bool | `false` | Whether to generate only unique values. May result in a fatal error with converters that can't generate enough unique values. |
+| **cache_key** | N | string | `''` | The generated value will be used by all converters that use the same cache key. |
+| **disabled** | N | bool | `false` | Can be used to disable a converter declared in a parent config file. |
 
 How to use parameters:
 
