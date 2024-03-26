@@ -639,7 +639,7 @@ Same as `jsonData` converter, but works with serialized data instead.
 
 The serialized data must be an array.
 
-## [fromContext](../blob/main/src/Converter/Proxy/FromContext.php)
+### [fromContext](../blob/main/src/Converter/Proxy/FromContext.php)
 
 This converter returns a value from the `$context` array passed to converters.
 
