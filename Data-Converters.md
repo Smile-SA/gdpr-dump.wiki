@@ -563,7 +563,7 @@ tables:
 
 The faker locale can be set in the [configuration file](01-configuration.md#faker-locale) and defaults to `en_US`.
 
-## [chain](../blob/main/src/Converter/Proxy/Chain.php)
+### [chain](../blob/main/src/Converter/Proxy/Chain.php)
 
 This converter executes a list of converters.
 
@@ -603,7 +603,7 @@ tables:
                             disabled: true
 ```
 
-## [jsonData](../blob/main/src/Converter/Proxy/JsonData.php)
+### [jsonData](../blob/main/src/Converter/Proxy/JsonData.php)
 
 This converter can be used to anonymize data that are stored in a JSON object.
 
@@ -633,7 +633,7 @@ tables:
                             converter: 'anonymizeText'
 ```
 
-## [serializedData](../blob/main/src/Converter/Proxy/SerializedData.php)
+### [serializedData](../blob/main/src/Converter/Proxy/SerializedData.php)
 
 Same as `jsonData` converter, but works with serialized data instead.
 
