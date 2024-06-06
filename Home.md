@@ -88,5 +88,7 @@ Options:
 
 - `-v`: displays a progress bar to stderr
 
+If you used the configuration example provided above, the database credentials must be specified as environment variables (e.g. `export DB_PASSWORD=foo`).
+
 By default, the dump is sent to the standard output of the terminal (same behavior as mysqldump).
 This behavior can be changed in the configuration file, as [documented here](Configuration-File#dump-settings).
