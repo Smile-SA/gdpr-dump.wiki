@@ -45,6 +45,35 @@ composer create-project --no-dev --prefer-dist smile/gdpr-dump
 
 ## How To Use
 
+### Configuration File
+
+To use GdprDump, you must first create a [configuration file](Configuration-File) (yaml format).
+
+Example of a basic configuration file:
+
+```yaml
+---
+database:
+    host: '%env(DB_HOST)%'
+    user: '%env(DB_USER)%'
+    password: '%env(DB_PASSWORD)%'
+    name: '%env(DB_NAME)%'
+
+tables:
+    # Anonymize a table named "users"
+    users:
+        converters:
+            username:
+                converter: 'randomizeText'
+                unique: true
+            password:
+                converter: 'randomizeText'
+```
+
+You can find an advanced example [here](../blob/main/app/config/example.yaml) (dumps a Magento database).
+
+### Dump Creation
+
 The following command generates a database dump:
 
 ```
@@ -61,7 +90,3 @@ Options:
 
 By default, the dump is sent to the standard output of the terminal (same behavior as mysqldump).
 This behavior can be changed in the configuration file, as [documented here](Configuration-File#dump-settings).
-
-## Examples
-
-You can find a configuration file example [here](../blob/main/app/config/example.yaml) (dumps a Magento database).
