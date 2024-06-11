@@ -181,14 +181,14 @@ Syntax:
 
 ```yaml
 tables:
-    my_table:
+    my_table: # table name
         converters:
-            my_column:
-                converter: 'randomizeEmail'
-                unique: true
+            my_column: # column name
+                converter: 'randomizeText'
 ```
 
-The key is the column name, the value is the converter definition.
+Only non-null values are converted.
+Null values are not processed by converters.
 
 List of available properties:
 
