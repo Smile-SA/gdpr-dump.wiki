@@ -382,7 +382,7 @@ variables:
 
 It can then be used in table filters and converter conditions.
 
-Using variables in table filters:
+How to use variables in table filters:
 
 ```yaml
 tables:
@@ -390,7 +390,7 @@ tables:
         where: 'attribute_id = @firstname_attribute_id'
 ```
 
-Using variables in converter conditions:
+How to use variables in converter conditions:
 
 ```yaml
 tables:
