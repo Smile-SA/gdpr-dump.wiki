@@ -70,7 +70,7 @@ tables:
                 converter: 'randomizeText'
 ```
 
-You can find an advanced example [here](../blob/main/app/config/example.yaml) (dumps a Magento database) or [here](../blob/main/tests/functional/Resources/config/templates/test.yaml) (used for functional tests).
+You can find other examples [here](../blob/main/app/config/example.yaml) (dumps a Magento database) or [here](../blob/main/tests/functional/Resources/config/templates/test.yaml) (file used by functional tests).
 
 ### Dump Creation
 
