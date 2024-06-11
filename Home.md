@@ -60,7 +60,11 @@ database:
     name: '%env(DB_NAME)%'
 
 tables:
-    # Anonymize a table named "users"
+    # Dump only the schema (no data) for all tables suffixed with "_log"
+    '*_log':
+        truncate: true
+
+    # Anonymize the data of the "users" table
     users:
         converters:
             username:
