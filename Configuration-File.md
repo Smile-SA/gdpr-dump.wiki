@@ -228,6 +228,25 @@ The condition must be a PHP expression.
 Column values can be specified with double brackets.
 For example, if the table has a `id` column, the `{{id}}` variable will be available.
 
+### Using Multiple Converters
+
+The [chain](https://github.com/Smile-SA/gdpr-dump/wiki/Data-Converters#chain) converter allows to use multiple converters for a given column.
+For example:
+
+```yaml
+tables:
+    my_table:
+        converters:
+            my_column:
+                converter: 'chain'
+                parameters:
+                    converters:
+                        - converter: 'anonymizeText'
+                          condition: '{{another_column}} == 0'
+                        - converter: 'randomizeText'
+                          condition: '{{another_column}} == 1'
+```
+
 ### Skipping Data Conversion
 
 It is possible to skip data conversion for an entire table row:
