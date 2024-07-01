@@ -6,7 +6,8 @@ GdprDump is a tool written in PHP that can be used to create anonymized database
 
 | **GdprDump Version** | **PHP Requirement** | Maintained? |
 | --- | --- | --- |
-| 4.x (latest) | \>= 8.1 | Yes |
+| 5.x (latest) | \>= 8.1 | Yes |
+| 4.x | \>= 8.1 | No |
 | 3.x | \>= 7.4 | No |
 | 2.x | \>= 7.3 | No |
 | 1.x | \>= 7.0 | No |
