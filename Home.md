@@ -91,9 +91,11 @@ Arguments:
 
 Options:
 
-- `-v`: displays a progress bar to stderr
+- `-v`: displays a progress bar to stderr.
+- `--dry-run`: performs a dry-run (e.g. to check if the configuration file is valid).
+- `--database`, `--host`, `--port`, `--user`, `--password`: database credentials options (can also be specified in the configuration file).
 
-If you used the configuration example provided above, the database credentials must be specified as environment variables (e.g. `export DB_PASSWORD=foo`).
+If you used the configuration example provided above, the database credentials can be specified as environment variables (e.g. `export DB_PASSWORD=foo`), or with command-line options.
 
 By default, the dump is sent to the standard output of the terminal (same behavior as mysqldump).
 This behavior can be changed in the configuration file, as [documented here](Configuration-File#dump-settings).
