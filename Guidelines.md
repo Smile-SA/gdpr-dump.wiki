@@ -1,5 +1,9 @@
 ## Migration Guidelines
 
+### Upgrading to 5.0
+
+Starting from version 5.0, the command-line results in an error if the configuration file contains a column that is not defined in the database.
+
 ### Upgrading to 4.0
 
 No breaking changes, but since version 4.2.0, the parameter `filters` is deprecated.
