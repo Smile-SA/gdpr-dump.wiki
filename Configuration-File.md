@@ -33,11 +33,11 @@ Available parameters:
 
 Since there are multiple ways to define connection parameters, the priority is evaluated as below:
 
-1. Command-line options (e.g. `--user=db_user`)
-2. Individual config params (e.g. `user`)
-3. `url` param
+1. Command-line options (e.g. `--user=db_user`).
+2. Individual config params (e.g. `user`).
+3. `url` param.
 
-For example, it is possible to specify a database url without a password (e.g. `mysql://user@localhost/db_name`), and specify the password with the `--password` command-line option.
+For example, it is possible to define the host, port, user and database with the `url` parameter, and define the password with the `--password` command-line option.
 
 ## Dump Settings
 
