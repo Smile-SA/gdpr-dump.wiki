@@ -31,6 +31,8 @@ Available parameters:
 | **driver_options** | object | string | `{}` | A list of [PDO settings](https://www.php.net/manual/en/ref.pdo-mysql.php#pdo-mysql.constants). |
 | **url** | N | string | | An alternative way to define the database connection, e.g. `mysql://user@localhost/db_name` |
 
+If a value of specified for the `url` parameter, the other parameters can still be used and would overwrite settings which are also present in the URL.
+
 ## Dump Settings
 
 Dump settings are all optional.
