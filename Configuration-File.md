@@ -21,7 +21,7 @@ Available parameters:
 | **user** | string | `'root'` | Database user. |
 | **password** | string | | Database password. |
 | **host** | string | `'localhost'` | Database host. |
-| **port** | int | | Database port. |
+| **port** | int | 3306 | Database port. |
 | **charset** | string | | Charset to use. |
 | **unix_socket** | string | | Name of the socket to use. |
 | **driver** | string | `'pdo_mysql'` | Database driver. Only `pdo_mysql` is supported as of now. |
