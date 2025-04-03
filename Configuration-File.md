@@ -29,6 +29,7 @@ Available parameters:
 | **unix_socket** | N | string | | Name of the socket to use. |
 | **driver** | N | string | `'pdo_mysql'` | Database driver. Only `pdo_mysql` is supported as of now. |
 | **driver_options** | object | string | `{}` | A list of [PDO settings](https://www.php.net/manual/en/ref.pdo-mysql.php#pdo-mysql.constants). |
+| **url** | N | string | | An alternative way to define the database params, e.g. `mysql://user@localhost/db_name` |
 
 ## Dump Settings
 
