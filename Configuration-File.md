@@ -15,20 +15,18 @@ database:
 
 Available parameters:
 
-| Parameter | Required | Type | Default | Description |
-| --- | --- | --- | --- | --- |
-| **name** | N | string | | Database name. |
-| **user** | N | string | `'root'` | Database user. |
-| **password** | N | string | | Database password. |
-| **host** | N | string | `'localhost'` | Database host. |
-| **port** | N | int | | Database port. |
-| **charset** | N | string | | Charset to use. |
-| **unix_socket** | N | string | | Name of the socket to use. |
-| **driver** | N | string | `'pdo_mysql'` | Database driver. Only `pdo_mysql` is supported as of now. |
+| Parameter | Type | Default | Description |
+| --- | --- | --- | --- |
+| **name** | string | | Database name. |
+| **user** | string | `'root'` | Database user. |
+| **password** | string | | Database password. |
+| **host** | string | `'localhost'` | Database host. |
+| **port** | int | | Database port. |
+| **charset** | string | | Charset to use. |
+| **unix_socket** | string | | Name of the socket to use. |
+| **driver** | string | `'pdo_mysql'` | Database driver. Only `pdo_mysql` is supported as of now. |
 | **driver_options** | object | string | `{}` | A list of [PDO settings](https://www.php.net/manual/en/ref.pdo-mysql.php#pdo-mysql.constants). |
 | **url** | N | string | | An alternative way to define the database connection, e.g. `mysql://user@localhost/db_name` |
-
-All parameters are optional, but it is mandatory to provide a database name.
 
 Since there are multiple ways to define connection parameters, the priority is evaluated as below:
 
