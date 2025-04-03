@@ -302,19 +302,10 @@ Notes:
 
 ### Default Templates
 
-The tool is bundled with predefined configuration templates.
+The tool is bundled with [predefined templates](../blob/main/app/config/templates).
 Each template provides anonymization rules for a specific framework.
 
-Available templates:
-
-- [drupal7](../blob/main/app/config/templates/drupal7.yaml)
-- [drupal8](../blob/main/app/config/templates/drupal8.yaml)
-- [magento1](../blob/main/app/config/templates/magento1.yaml)
-- [magento2](../blob/main/app/config/templates/magento2.yaml)
-- [oro4](../blob/main/app/config/templates/oro4.yaml)
-- [shopware6](../blob/main/app/config/templates/shopware6.yaml)
-
-To use one of these template, you must specify its name with the `extends` parameter.
+To use one of these templates, you must specify its name with the `extends` parameter.
 The magento2 template also requires to specify the version of your application.
 For example:
 
