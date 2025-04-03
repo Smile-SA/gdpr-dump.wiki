@@ -33,8 +33,8 @@ Available parameters:
 
 Since there are multiple ways to define connection parameters, the priority is evaluated as below:
 
-1. Command-line options (e.g. `--database=db_name`)
-2. Individual config params (e.g. `name`)
+1. Command-line options (e.g. `--user=db_user`)
+2. Individual config params (e.g. `user`)
 3. `url` param
 
 If the `url` parameter is specified, the other parameters can still be used and would overwrite settings which are also present in the URL.
