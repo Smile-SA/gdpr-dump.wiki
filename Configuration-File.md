@@ -37,7 +37,7 @@ Since there are multiple ways to define connection parameters, the priority is e
 2. Individual config params (e.g. `user`)
 3. `url` param
 
-If the `url` parameter is specified, the other parameters can still be used and would overwrite settings which are also present in the URL.
+For example, it is possible to provide an URL without password, and specify the password with the `--password` command-line option.
 
 ## Dump Settings
 
