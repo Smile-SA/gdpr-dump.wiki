@@ -25,7 +25,7 @@ Available parameters:
 | **charset** | string | | Charset to use. |
 | **unix_socket** | string | | Name of the socket to use. |
 | **driver** | string | `'pdo_mysql'` | Database driver. Only `pdo_mysql` is supported as of now. |
-| **driver_options** | object | string | `{}` | A list of [PDO settings](https://www.php.net/manual/en/ref.pdo-mysql.php#pdo-mysql.constants). |
+| **driver_options** | object | `{}` | A list of [PDO settings](https://www.php.net/manual/en/ref.pdo-mysql.php#pdo-mysql.constants). |
 | **url** | string | | An alternative way to define the database connection, e.g. `mysql://user@localhost/db_name` |
 
 Since there are multiple ways to define connection parameters, the priority is evaluated as below:
