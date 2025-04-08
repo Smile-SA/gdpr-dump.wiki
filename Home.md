@@ -75,7 +75,7 @@ tables:
                 converter: 'randomizeText'
 ```
 
-You can find other examples [here](../blob/main/app/config/example.yaml) (dumps a Magento database).
+You can find another example [here](../blob/main/app/config/example.yaml) (dumps a Magento database).
 
 ### Dump Creation
 
