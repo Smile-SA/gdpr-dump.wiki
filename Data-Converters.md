@@ -288,7 +288,7 @@ Parameters:
 
 | Name | Required | Default | Description |
 | --- | --- | --- | --- |
-| **format** | N | `'Y-m-d'` | The date format. |
+| **format** | N | `'Y-m-d H:i:s'` | The date format. |
 | **min_year** | N | `1900` | The min year. If set to `null`, the min year is the current year. |
 | **max_year** | N | `null` | The max year. If set to `null`, the max year is the current year. |
 
