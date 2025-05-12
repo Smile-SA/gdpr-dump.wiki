@@ -100,9 +100,9 @@ tables_blacklist:
 
 The wildcard character `*` can be used in table names (e.g. `cache_*`).
 
-## Table Filters
+## Data Filtering
 
-### Filtering Values
+### Defining a Filter
 
 The configuration of each table must be specified in the `tables` parameter.
 
