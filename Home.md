@@ -53,37 +53,51 @@ To use GdprDump, you must first create a [configuration file](Configuration-File
 Example of a basic configuration file:
 
 ```yaml
----
 database:
+    # Allows using environment variables to provide database credentials
     host: '%env(DB_HOST)%'
     user: '%env(DB_USER)%'
     password: '%env(DB_PASSWORD)%'
     name: '%env(DB_NAME)%'
 
 tables:
-    # Dump only the schema (no data) for all tables suffixed with "_log"
     '*_log':
+        # Dump only the schema (no data) for all tables suffixed with "_log"
         truncate: true
 
-    # Anonymize the data of the "users" table
+    products:
+        # Include only recently created products
+        where: 'created_at > date_sub(now(), interval 60 day)'
+
     users:
+        # Anonymize the data of the "users" table
         converters:
-            username:
-                converter: 'randomizeText'
+            email:
+                converter: 'randomizeEmail'
                 unique: true
             password:
                 converter: 'randomizeText'
+
+        # Skip anonymization for users registered with acme.com email domain
+        skip_conversion_if: 'strpos({{email}}, "@acme.com") !== false'
+
 ```
 
 You can find another example [here](../blob/main/app/config/example.yaml) (dumps a Magento database).
 
-### Dump Creation
+### Command-Line Usage
 
 The following command generates a database dump:
 
 ```
-./gdpr-dump.phar config.yaml > dump.sql
+./gdpr-dump.phar --host=db_host --user=db_user --database=db_name config.yaml  > dump.sql
 ```
+
+You will be prompted to input the database password.
+
+It also possible to specify the database credentials as environment variables, as shown in the above config file example.
+
+### Arguments and Options
 
 Arguments:
 
