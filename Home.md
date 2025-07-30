@@ -97,7 +97,7 @@ You will be prompted to input the database password.
 
 It also possible to specify the database credentials as environment variables, as shown in the above config file example.
 
-### Arguments and Options
+### Command-Line Arguments and Options
 
 Arguments:
 
