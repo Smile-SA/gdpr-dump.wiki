@@ -311,7 +311,7 @@ For example:
 
 ```yaml
 extends: 'magento2'
-version: '2.4.6'
+version: '2.4.8'
 ```
 
 ### Custom Templates
