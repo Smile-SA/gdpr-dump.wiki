@@ -5,7 +5,7 @@ This section lists all data converters that can be specified in the YAML configu
 These converters replace parts of the input value with random characters.
 For example, the `randomizeNumber` converter replaces all numeric characters with random numbers.
 
-Only non-empty values are processed.
+Only non-null values are processed.
 
 ### [randomizeText](../blob/main/src/Converter/Randomizer/RandomizeText.php)
 
