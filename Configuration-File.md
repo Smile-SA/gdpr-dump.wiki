@@ -280,10 +280,7 @@ tables:
                 converter: 'randomizeEmail'
                 cache_key: 'customer_email'
                 unique: true
-```
 
-```yaml
-tables:
     newsletter_subscriber:
         converters:
             subscriber_email:
