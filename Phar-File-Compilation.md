@@ -1,20 +1,23 @@
-## How to Compile the Phar
-
 A default phar file is provided in the [releases](https://github.com/Smile-SA/gdpr-dump/releases) section of the project on GitHub.
 
 However, it is also possible to compile the phar manually.
-This allows to:
+This allows to customize the phar file, e.g. adding faker locales, custom converters or custom templates.
 
-- Add custom converters
-- Add custom templates
-- Add Faker locales
 
-To compile the phar:
+## How to Compile the Phar
+
+First, set up the project:
 
 1. Fork the project, then clone it.
-2. Do whatever you need (add custom converters, custom templates...).
-3. Run the following command: `make compile` (it might take a few minutes).
-   This will create a file named "gdpr-dump.phar" in the folder "build/dist".
+2. Do whatever you need (add custom converters, custom templates, change the default locale...).
+
+Then, you can run the compiler with the following command:
+
+```
+make compile c="--locale=en_US"
+```
+
+If you omit the `--locale` option, the phar file will contain all locales supported by Faker.
 
 ## Adding Custom Converters
 
@@ -30,7 +33,7 @@ The files must use the `.yaml` extension.
 
 ## Faker Locales
 
-By default, the phar file is only bundled with the "en_US" locale (to reduce the phar file size).
+The official phar file is only bundled with the "en_US" locale (to reduce the phar file size).
 
 ### Changing the Default Locale
 
@@ -43,17 +46,19 @@ parameters:
     faker.locale: 'fr_FR'
 ```
 
-This locale is automatically added to the phar file during the compilation process.
+Then, compile with the following command:
+
+```
+make compile c="--locale=fr_FR"
+```
 
 ### Adding Multiple Locales
 
 To add multiple locales to the phar file, you must compile it with the `--locale` option.
-For example, to compile a phar file that includes "de_DE" and "fr_FR":
+For example, to compile a phar file that includes "en_US", "de_DE" and "fr_FR":
 
 ```
-make compile c="--locale=fr_FR --locale=de_DE"
+make compile c="--locale=en_US --locale=fr_FR --locale=de_DE"
 ```
-
-The default locale can be omitted, it is automatically added to the phar file.
 
 Available locales can be found in the official [faker documentation](https://fakerphp.github.io/).
