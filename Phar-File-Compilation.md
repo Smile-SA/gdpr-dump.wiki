@@ -18,6 +18,7 @@ make compile c="--locale=en_US"
 ```
 
 If you omit the `--locale` option, the phar file will contain all locales supported by Faker.
+This drastically increases the size of the phar file.
 
 ## Adding Custom Converters
 
