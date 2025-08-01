@@ -62,4 +62,4 @@ For example, to compile a phar file that includes "en_US", "de_DE" and "fr_FR":
 make compile c="--locale=en_US --locale=fr_FR --locale=de_DE"
 ```
 
-Available locales can be found in the official [faker documentation](https://fakerphp.github.io/).
+Available locales can be found in the official [faker documentation](https://fakerphp.org/).
