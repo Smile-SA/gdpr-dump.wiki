@@ -30,17 +30,14 @@ If the database to dump has very large tables, it is recommended to use the [tab
 
 ## Security
 
-If you want to share your configuration file, don't include the database credentials.
+If you want to share your configuration file, don't include the password in the command-line options.
 Instead, use [environment variables](Configuration-File#environment-variables).
 
 For example:
 
 ```yaml
 database:
-    host: '%env(DB_HOST)%'
-    user: '%env(DB_USER)%'
     password: '%env(DB_PASSWORD)%'
-    name: '%env(DB_NAME)%'
 ```
 
 ## Anonymization
