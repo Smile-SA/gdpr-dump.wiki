@@ -18,10 +18,8 @@ make compile
 Or to reduce the phar file size, you can compile it with a defined list of faker locales:
 
 ```
-make compile c="--locale=en_US --locale=fr_FR"
+make compile c="--locale=en_US"
 ```
-
-The official phar file only includes the "en_US" locale.
 
 ## Adding Custom Converters
 
