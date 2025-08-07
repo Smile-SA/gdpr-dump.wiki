@@ -2,7 +2,10 @@
 
 ### Upgrading to 5.0
 
-Starting from version 5.0, the command-line results in an error if the configuration file contains a column that is not defined in the database.
+Breaking changes:
+
+- The command-line results in an error if the configuration file contains a column that is not defined in the database.
+- The parameter `filter` was removed. Use the parameter `where` instead.
 
 ### Upgrading to 4.0
 
