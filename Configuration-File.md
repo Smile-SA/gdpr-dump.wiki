@@ -78,10 +78,10 @@ Available settings:
 
 These settings are **deprecated**:
 
-| Parameter | Deprecation Reason |
+| Parameter | Recommended Alternative |
 | --- | --- |
-| **output** | It is already possible to redirect the output to a file by appending `> filename.sql` to the command-line. |
-| **compress** | It is already possible to create an archive by appending `\| gzip -9 > filename.gz` to the command-line. |
+| **output** | To redirected the output to a file, append `> filename.sql` to the command-line. |
+| **compress** | To create an archive, append `\| gzip -9 > filename.gz` to the command-line. |
 
 ## Table Whitelist/Blacklist
 
