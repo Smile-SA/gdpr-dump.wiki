@@ -59,7 +59,6 @@ Available settings:
 | **add_drop_trigger** | bool | `true` | [MySQL documentation](https://dev.mysql.com/doc/refman/8.0/en/mysqldump.html#option_mysqldump_add-drop-trigger) |
 | **add_locks** | bool | `true` | [MySQL documentation](https://dev.mysql.com/doc/refman/8.0/en/mysqldump.html#option_mysqldump_add-locks) |
 | **complete_insert** | bool | `false` | [MySQL documentation](https://dev.mysql.com/doc/refman/8.0/en/mysqldump.html#option_mysqldump_complete-insert) |
-| **compress** | string | `'none'` | `none`, `gzip` (.gz file extension), `bzip2` (.bz2 file extension).
 | **default_character_set** | string | `'utf8'` | `utf8` (default, compatible option), `utf8mb4` (for full utf8 compliance). |
 | **disable_keys** | bool | `true` | [MySQL documentation](https://dev.mysql.com/doc/refman/8.0/en/mysqldump.html#option_mysqldump_disable-keys) |
 | **events** | bool | `false` | [MySQL documentation](https://dev.mysql.com/doc/refman/8.0/en/mysqldump.html#option_mysqldump_events) |
@@ -84,6 +83,7 @@ These settings are **deprecated**:
 | Parameter | Type | Default | Deprecation Reason |
 | --- | --- | --- | --- |
 | **output** | string | `'php://stdout'` | It is already possible to redirect the output to a file by appending `> filename.sql` to the command-line. |
+| **compress** | string | `'none'` | It is already possible to compress the output by appending `\| gzip -9 > filename.gz` to the command-line. |
 
 ## Table Whitelist/Blacklist
 
