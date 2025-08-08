@@ -109,3 +109,17 @@ Options:
 - `-v`: displays a progress bar to stderr.
 - `--dry-run`: performs a dry-run (e.g. to check if the configuration file is valid).
 - `--database`, `--host`, `--port`, `--user`, `--password`: database credentials options (can also be specified in the configuration file).
+
+### Creating a Compressed Dump
+
+With gzip:
+
+```
+<dump_cmd> | gzip -9 > dump-$(date +%Y%m%d%H%M%S).gz
+```
+
+With bzip2:
+
+```
+<dump_cmd> | bzip2 -c -9 > dump-$(date +%Y%m%d%H%M%S).bz2
+```
