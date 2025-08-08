@@ -44,8 +44,8 @@ Example:
 
 ```yaml
 dump:
-    output: 'my_dump_file-{Y-m-d H:i:s}.sql.gz'
-    compress: 'gzip'
+    hex_blob: true
+    routines: true
 ```
 
 If no output was provided, the dump is outputted to the default stdout.
@@ -54,13 +54,12 @@ Available settings:
 
 | Parameter | Type | Default | Description |
 | --- | --- | --- | --- |
-| **output** | string | `'php://stdout'` | Dump output. If a relative path is specified, it is relative to the current working directory.<br><br>A date format can be specified using curly brackets, e.g. `{Y-m-d}`. |
 | **add_drop_database** | bool | `false` | [MySQL documentation](https://dev.mysql.com/doc/refman/8.0/en/mysqldump.html#option_mysqldump_add-drop-database) |
 | **add_drop_table** | bool | `true` | [MySQL documentation](https://dev.mysql.com/doc/refman/8.0/en/mysqldump.html#option_mysqldump_add-drop-table) |
 | **add_drop_trigger** | bool | `true` | [MySQL documentation](https://dev.mysql.com/doc/refman/8.0/en/mysqldump.html#option_mysqldump_add-drop-trigger) |
 | **add_locks** | bool | `true` | [MySQL documentation](https://dev.mysql.com/doc/refman/8.0/en/mysqldump.html#option_mysqldump_add-locks) |
 | **complete_insert** | bool | `false` | [MySQL documentation](https://dev.mysql.com/doc/refman/8.0/en/mysqldump.html#option_mysqldump_complete-insert) |
-| **compress** | string | `'none'` | `none`, `gzip` (.gz file extension), `bzip2` (.bz2 file extension). |
+| **compress** | string | `'none'` | `none`, `gzip` (.gz file extension), `bzip2` (.bz2 file extension).
 | **default_character_set** | string | `'utf8'` | `utf8` (default, compatible option), `utf8mb4` (for full utf8 compliance). |
 | **disable_keys** | bool | `true` | [MySQL documentation](https://dev.mysql.com/doc/refman/8.0/en/mysqldump.html#option_mysqldump_disable-keys) |
 | **events** | bool | `false` | [MySQL documentation](https://dev.mysql.com/doc/refman/8.0/en/mysqldump.html#option_mysqldump_events) |
@@ -79,6 +78,12 @@ Available settings:
 | **skip_dump_date** | bool | `false` | [MySQL documentation](https://dev.mysql.com/doc/refman/8.0/en/mysqldump.html#option_mysqldump_dump-date) |
 | **skip_triggers** | bool | `false` | [MySQL documentation](https://dev.mysql.com/doc/refman/8.0/en/mysqldump.html#option_mysqldump_triggers) |
 | **skip_tz_utc** | bool | `false` | [MySQL documentation](https://dev.mysql.com/doc/refman/8.0/en/mysqldump.html#option_mysqldump_tz-utc) |
+
+These settings are **deprecated**:
+
+| Parameter | Type | Default | Description | Deprecation Reason |
+| --- | --- | --- | --- | --- |
+| **output** | string | `'php://stdout'` | Dump output. If a relative path is specified, it is relative to the current working directory.<br>A date format can be specified using curly brackets, e.g. `{Y-m-d}`. | It is redundant with specifying `> filename.sql` on the command-line. |
 
 ## Table Whitelist/Blacklist
 
