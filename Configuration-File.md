@@ -48,8 +48,6 @@ dump:
     routines: true
 ```
 
-If no output was provided, the dump is outputted to the default stdout.
-
 Available settings:
 
 | Parameter | Type | Default | Description |
