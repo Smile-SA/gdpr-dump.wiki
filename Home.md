@@ -90,12 +90,10 @@ You can find another example [here](../blob/main/app/config/example.yaml) (dumps
 The following command generates a database dump:
 
 ```
-./gdpr-dump.phar --host=db_host --user=db_user --database=db_name config.yaml  > dump.sql
+./gdpr-dump.phar --host=db_host --user=db_user --database=db_name config.yaml > dump-$(date +%Y%m%d%H%M%S).sql
 ```
 
-You will be prompted to input the database password.
-
-If you used the configuration example provided above, the database credentials can also be specified as environment variables (e.g. `export DB_PASSWORD=foo`).
+You will be prompted to input the database password. If you used the configuration example provided above, the database credentials can also be specified as environment variables (e.g. `export DB_PASSWORD=foo`).
 
 By default, the dump is sent to the standard output of the terminal (same behavior as mysqldump).
 This behavior can be changed in the configuration file, as [documented here](Configuration-File#dump-settings).
