@@ -83,7 +83,7 @@ These settings are **deprecated**:
 
 | Parameter | Type | Default | Description | Deprecation Reason |
 | --- | --- | --- | --- | --- |
-| **output** | string | `'php://stdout'` | Dump output. If a relative path is specified, it is relative to the current working directory.<br>A date format can be specified using curly brackets, e.g. `{Y-m-d}`. | It is redundant with specifying `> filename.sql` on the command-line. |
+| **output** | string | `'php://stdout'` | Dump output. If a relative path is specified, it is relative to the current working directory.<br>A date format can be specified using curly brackets, e.g. `{Y-m-d}`. | It is already possible to change the output by appending `> filename.sql` to the command-line. |
 
 ## Table Whitelist/Blacklist
 
