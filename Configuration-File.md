@@ -83,7 +83,7 @@ These settings are **deprecated**:
 | Parameter | Type | Default | Deprecation Reason |
 | --- | --- | --- | --- |
 | **output** | string | `'php://stdout'` | It is already possible to redirect the output to a file by appending `> filename.sql` to the command-line. |
-| **compress** | string | `'none'` | It is already possible to compress the output by appending `\| gzip -9 > filename.gz` to the command-line. |
+| **compress** | string | `'none'` | It is already possible to create an archive by appending `\| gzip -9 > filename.gz` to the command-line. |
 
 ## Table Whitelist/Blacklist
 
