@@ -21,6 +21,8 @@ Or to reduce the phar file size, you can compile it with a defined list of faker
 make compile c="--locale=en_US"
 ```
 
+Note: the `en_US` locale is always included, even when omitted, because it is used as a fallback locale by Faker.
+
 ## Adding Custom Converters
 
 To add converters, there are only two requirements:
