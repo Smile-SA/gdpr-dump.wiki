@@ -9,7 +9,7 @@ First, set up the project:
 1. Fork the project, then clone it.
 2. Do whatever you need (add custom converters, custom templates, change the default faker locale...).
 
-To compile a phar file that includes all faker locales:
+To compile a phar file that includes all faker locales (~13 MB):
 
 ```
 make compile
