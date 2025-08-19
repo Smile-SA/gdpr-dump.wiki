@@ -124,7 +124,7 @@ Available properties:
 | Property | Type | Default | Description |
 | --- | --- | --- | --- |
 | **truncate** | bool | false | whether to dump a table without any data. |
-| **limit** | int | | max number of rows to dump (must be greater than 0, otherwise it is ignored). |
+| **limit** | ?int | | max number of rows to dump (must be greater than 0, otherwise it is ignored). |
 | **order_by** | string | `''` | same as SQL (e.g. `name asc, id desc`). |
 | **where** | string | `''` | a where condition (e.g. `email like "%@acme.com"`). |
 
