@@ -106,6 +106,7 @@ Options:
 - `-v`: displays a progress bar to stderr.
 - `--dry-run`: performs a dry-run (e.g. to check if the configuration file is valid).
 - `--database`, `--host`, `--port`, `--user`, `--password`: database credentials options (can also be specified in the configuration file).
+- `--no-interaction`: disables the password prompt if the password was omitted
 
 ### Creating a Compressed Dump
 
