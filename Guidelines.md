@@ -45,7 +45,7 @@ database:
 
 ## Anonymization
 
-If your database contains personal data, you can use [converters](Configuration-File#data-converters) to anonymize the data written to the dump file.
+If your database contains personal data, you can use [converters](Configuration-File#data-conversion) to anonymize the data written to the dump file.
 
 Example of personal data:
 
