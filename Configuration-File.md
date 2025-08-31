@@ -129,7 +129,7 @@ Available properties:
 | **order_by** | string | `''` | same as SQL (e.g. `name asc, id desc`). |
 | **where** | string | `''` | a where condition (e.g. `email like "%@acme.com"`). |
 
-How to define a truncate:
+To define a truncate (table is dumped without any data):
 
 ```yaml
 tables:
@@ -137,7 +137,7 @@ tables:
         truncate: true
 ```
 
-How to define a limit:
+How to define a row limit:
 
 ```yaml
 tables:
@@ -145,7 +145,7 @@ tables:
         limit: 10000
 ```
 
-How to define a sort order:
+How to define in which order rows are dumped:
 
 ```yaml
 tables:
@@ -153,7 +153,7 @@ tables:
         order_by: 'sku, entity_id desc'
 ```
 
-How to define a where condition:
+To filter the data included in the dump:
 
 ```yaml
 tables:
@@ -163,9 +163,9 @@ tables:
 
 ### Filter Propagation
 
-By default, table filters are automatically propagated to all table dependencies (by following foreign keys).
+By default, table filters defined with the `where` parameter are automatically propagated to all table dependencies (by following foreign keys).
 
-This feature can be disabled by adding the following configuration at the root of the config file:
+This feature can be disabled with the following configuration:
 
 ```yaml
 filter_propagation:
