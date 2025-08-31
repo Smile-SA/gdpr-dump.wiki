@@ -7,7 +7,7 @@ For example, the `randomizeNumber` converter replaces all numeric characters wit
 
 Only non-empty values are processed.
 
-### [randomizeText](../blob/main/src/Converter/Randomizer/RandomizeText.php)
+### [randomizeText](../blob/5.x/src/Converter/Randomizer/RandomizeText.php)
 
 Converts all characters to random alphanumeric characters.
 
@@ -18,7 +18,7 @@ Parameters:
 | Name | Required | Default | Description |
 | --- | --- | --- | --- |
 | **min_length** | N | `3` | The minimum length of the generated value (when not empty). |
-| **replacements** | N | [Check here](../blob/main/src/Converter/Randomizer/RandomizeText.php) | A string that contains the replacement characters. |
+| **replacements** | N | [Check here](../blob/5.x/src/Converter/Randomizer/RandomizeText.php) | A string that contains the replacement characters. |
 
 Example:
 
@@ -30,7 +30,7 @@ tables:
                 converter: 'randomizeText'
 ```
 
-### [randomizeEmail](../blob/main/src/Converter/Randomizer/RandomizeEmail.php)
+### [randomizeEmail](../blob/5.x/src/Converter/Randomizer/RandomizeEmail.php)
 
 Applies the following transformations on the input value:
 
@@ -45,7 +45,7 @@ Parameters:
 | --- | --- | --- | --- |
 | **domains** | N | `['example.com', 'example.net', 'example.org']` | A list of email domains. |
 | **min_length** | N | `3` | The minimum length of the generated username (when not empty). |
-| **replacements** | N | [Check here](../blob/main/src/Converter/Randomizer/RandomizeText.php) | A string that contains the replacement characters. |
+| **replacements** | N | [Check here](../blob/5.x/src/Converter/Randomizer/RandomizeText.php) | A string that contains the replacement characters. |
 
 Example:
 
@@ -57,7 +57,7 @@ tables:
                 converter: 'randomizeEmail'
 ```
 
-### [randomizeNumber](../blob/main/src/Converter/Randomizer/RandomizeNumber.php)
+### [randomizeNumber](../blob/5.x/src/Converter/Randomizer/RandomizeNumber.php)
 
 Converts all numeric characters to random numbers.
 Other characters are not modified.
@@ -79,7 +79,7 @@ tables:
 These converters anonymize an input value.
 Empty values are not converted.
 
-### [anonymizeText](../blob/main/src/Converter/Anonymizer/AnonymizeText.php)
+### [anonymizeText](../blob/5.x/src/Converter/Anonymizer/AnonymizeText.php)
 
 Anonymizes string values by replacing all characters with the `*` character.
 The first letter of each word is preserved.
@@ -105,7 +105,7 @@ tables:
                 converter: 'anonymizeText'
 ```
 
-### [anonymizeEmail](../blob/main/src/Converter/Anonymizer/AnonymizeEmail.php)
+### [anonymizeEmail](../blob/5.x/src/Converter/Anonymizer/AnonymizeEmail.php)
 
 Applies the following transformations on the input value:
 
@@ -133,7 +133,7 @@ tables:
                 converter: 'anonymizeEmail'
 ```
 
-### [anonymizeNumber](../blob/main/src/Converter/Anonymizer/AnonymizeNumber.php)
+### [anonymizeNumber](../blob/5.x/src/Converter/Anonymizer/AnonymizeNumber.php)
 
 Anonymizes numeric values by replacing all numbers with the `*` character.
 The first digit of each number is preserved.
@@ -155,7 +155,7 @@ tables:
                 converter: 'anonymizeNumber'
 ```
 
-### [anonymizeDate](../blob/main/src/Converter/Anonymizer/AnonymizeDate.php)
+### [anonymizeDate](../blob/5.x/src/Converter/Anonymizer/AnonymizeDate.php)
 
 Anonymizes date values.
 It can be used to anonymize a date of birth.
@@ -182,7 +182,7 @@ tables:
                 converter: 'anonymizeDate'
 ```
 
-### [anonymizeDateTime](../blob/main/src/Converter/Anonymizer/AnonymizeDateTime.php)
+### [anonymizeDateTime](../blob/5.x/src/Converter/Anonymizer/AnonymizeDateTime.php)
 
 Same as `anonymizeDate`, but the default value of the format parameter is `Y-m-d H:i:s` instead of `Y-m-d`.
 
@@ -206,7 +206,7 @@ tables:
 
 These converters generate random values.
 
-### [randomText](../blob/main/src/Converter/Generator/RandomText.php)
+### [randomText](../blob/5.x/src/Converter/Generator/RandomText.php)
 
 Generates a random text value.
 
@@ -216,7 +216,7 @@ Parameters:
 | --- | --- | --- | --- |
 | **min_length** | N | `3` | The minimum length of the generated value. |
 | **max_length** | N | `16` | The minimum length of the generated value. |
-| **characters** | N | [Check here](../blob/main/src/Converter/Generator/RandomText.php) | A string that contains the characters used to generate the value. |
+| **characters** | N | [Check here](../blob/5.x/src/Converter/Generator/RandomText.php) | A string that contains the characters used to generate the value. |
 
 Example:
 
@@ -231,7 +231,7 @@ tables:
                     max_length: 10
 ```
 
-### [randomEmail](../blob/main/src/Converter/Generator/RandomEmail.php)
+### [randomEmail](../blob/5.x/src/Converter/Generator/RandomEmail.php)
 
 Generates a random email address.
 The username part of the email is generated with the `randomText` converter.
@@ -243,7 +243,7 @@ Parameters:
 | **domains** | N | `['example.com', 'example.net', 'example.org']` | A list of email domains. |
 | **min_length** | N | `3` | The minimum length of the username. |
 | **max_length** | N | `16` | The minimum length of the username. |
-| **characters** | N | [Check here](../blob/main/src/Converter/Generator/RandomText.php) | A string that contains the characters used to generate the username. |
+| **characters** | N | [Check here](../blob/5.x/src/Converter/Generator/RandomText.php) | A string that contains the characters used to generate the username. |
 
 Example:
 
@@ -255,7 +255,7 @@ tables:
                 converter: 'randomEmail'
 ```
 
-### [randomDate](../blob/main/src/Converter/Generator/RandomDate.php)
+### [randomDate](../blob/5.x/src/Converter/Generator/RandomDate.php)
 
 Generates a random date (e.g. `2005-08-03`).
 
@@ -280,7 +280,7 @@ tables:
                     max_year: 2050
 ```
 
-### [randomDateTime](../blob/main/src/Converter/Generator/RandomDateTime.php)
+### [randomDateTime](../blob/5.x/src/Converter/Generator/RandomDateTime.php)
 
 Same as `randomDate`, but the default value of the format parameter is `Y-m-d H:i:s` instead of `Y-m-d`.
 
@@ -305,7 +305,7 @@ tables:
                     max_year: 2050
 ```
 
-### [numberBetween](../blob/main/src/Converter/Generator/NumberBetween.php)
+### [numberBetween](../blob/5.x/src/Converter/Generator/NumberBetween.php)
 
 Generates a number between a min and a max value.
 
@@ -329,7 +329,7 @@ tables:
                     max: 100
 ```
 
-### [setNull](../blob/main/src/Converter/Generator/SetNull.php)
+### [setNull](../blob/5.x/src/Converter/Generator/SetNull.php)
 
 Converts all values to `null`.
 
@@ -343,7 +343,7 @@ tables:
                 converter: 'setNull'
 ```
 
-### [setValue](../blob/main/src/Converter/Generator/SetValue.php)
+### [setValue](../blob/5.x/src/Converter/Generator/SetValue.php)
 
 This converter always returns the same value.
 
@@ -370,7 +370,7 @@ tables:
 These converters apply transformations on the input value (e.g. converting to lower case).
 Empty values are not converted.
 
-### [toLower](../blob/main/src/Converter/Transformer/ToLower.php)
+### [toLower](../blob/5.x/src/Converter/Transformer/ToLower.php)
 
 Converts all characters to lower case.
 
@@ -384,7 +384,7 @@ tables:
                 converter: 'toLower'
 ```
 
-### [toUpper](../blob/main/src/Converter/Transformer/ToUpper.php)
+### [toUpper](../blob/5.x/src/Converter/Transformer/ToUpper.php)
 
 Converts all characters to upper case.
 
@@ -398,7 +398,7 @@ tables:
                 converter: 'toUpper'
 ```
 
-### [prependText](../blob/main/src/Converter/Transformer/PrependText.php)
+### [prependText](../blob/5.x/src/Converter/Transformer/PrependText.php)
 
 This converter adds a prefix to every value.
 
@@ -422,7 +422,7 @@ tables:
                     value: 'test_'
 ```
 
-### [appendText](../blob/main/src/Converter/Transformer/AppendText.php)
+### [appendText](../blob/5.x/src/Converter/Transformer/AppendText.php)
 
 This converter adds a suffix to every value.
 
@@ -446,7 +446,7 @@ tables:
                     value: '_test'
 ```
 
-### [replace](../blob/main/src/Converter/Transformer/Replace.php)
+### [replace](../blob/5.x/src/Converter/Transformer/Replace.php)
 
 This converter replaces all occurrences of the search string with the replacement string.
 
@@ -470,7 +470,7 @@ tables:
                     replacement: 'baz'
 ```
 
-### [regexReplace](../blob/main/src/Converter/Transformer/RegexReplace.php)
+### [regexReplace](../blob/5.x/src/Converter/Transformer/RegexReplace.php)
 
 This converter performs a regular expression search and replace.
 
@@ -495,7 +495,7 @@ tables:
                     replacement: '15'
 ```
 
-### [hash](../blob/main/src/Converter/Transformer/Hash.php)
+### [hash](../blob/5.x/src/Converter/Transformer/Hash.php)
 
 This converter applies a hash algorithm on the value.
 
@@ -524,7 +524,7 @@ tables:
 
 ## Advanced Converters
 
-### [faker](../blob/main/src/Converter/Proxy/Faker.php)
+### [faker](../blob/5.x/src/Converter/Proxy/Faker.php)
 
 Allows to use any formatter defined in the [Faker](https://github.com/FakerPHP/Faker) library.
 
@@ -563,7 +563,7 @@ tables:
 
 The faker locale can be set in the [configuration file](01-configuration.md#faker-locale) and defaults to `en_US`.
 
-### [chain](../blob/main/src/Converter/Proxy/Chain.php)
+### [chain](../blob/5.x/src/Converter/Proxy/Chain.php)
 
 This converter executes a list of converters.
 
@@ -603,7 +603,7 @@ tables:
                             disabled: true
 ```
 
-### [jsonData](../blob/main/src/Converter/Proxy/JsonData.php)
+### [jsonData](../blob/5.x/src/Converter/Proxy/JsonData.php)
 
 This converter can be used to anonymize data that are stored in a JSON object.
 
@@ -633,13 +633,13 @@ tables:
                             converter: 'anonymizeText'
 ```
 
-### [serializedData](../blob/main/src/Converter/Proxy/SerializedData.php)
+### [serializedData](../blob/5.x/src/Converter/Proxy/SerializedData.php)
 
 Same as `jsonData` converter, but works with serialized data instead.
 
 The serialized data must be an array.
 
-### [fromContext](../blob/main/src/Converter/Proxy/FromContext.php)
+### [fromContext](../blob/5.x/src/Converter/Proxy/FromContext.php)
 
 This converter returns a value from the `$context` array passed to converters.
 
