@@ -29,7 +29,7 @@ Breaking changes:
 
 Since this tool is a pure PHP implementation of a MySQL dumper, it is slower than mysqldump.
 
-If the database to dump has very large tables, it is recommended to use the [table filter](Configuration-File#filtering-values) mechanism.
+If the database to dump has very large tables, it is recommended to use the [table filter](Configuration-File#data-filtering) mechanism.
 
 ## Security
 
