@@ -14,12 +14,7 @@ GdprDump is a tool written in PHP that can be used to create anonymized database
 
 ### MySQL
 
-This tool is compatible with MySQL databases.
-It was tested with the following databases:
-
-- MySQL
-- MariaDB
-- Percona
+This tool is compatible with MySQL databases (MySQL, MariaDB, Percona...).
 
 ## Installation
 
