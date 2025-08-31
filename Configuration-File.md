@@ -2,7 +2,17 @@ This section describes the format of the YAML configuration file.
 
 ## Database Settings
 
-Database settings are all optional.
+The `database` section of the configuration allows to define the connection parameters. All database settings are optional.
+
+Example with [environment variables](#environment-variables):
+
+```yaml
+database:
+    host: '%env(DB_HOST)%'
+    user: '%env(DB_USER)%'
+    password: '%env(DB_PASSWORD)%'
+    name: '%env(DB_NAME)%'
+```
 
 Available parameters:
 
@@ -19,16 +29,6 @@ Available parameters:
 | **driver_options** | object | `{}` | A list of [PDO settings](https://www.php.net/manual/en/ref.pdo-mysql.php#pdo-mysql.constants). |
 | **url** | string | | An alternative way to define the database connection, e.g. `mysql://user@localhost/db_name` |
 
-Example with [environment variables](#environment-variables):
-
-```yaml
-database:
-    host: '%env(DB_HOST)%'
-    user: '%env(DB_USER)%'
-    password: '%env(DB_PASSWORD)%'
-    name: '%env(DB_NAME)%'
-```
-
 Since there are multiple ways to define connection parameters, the priority is evaluated as below:
 
 1. Command-line options (e.g. `--user=db_user`).
@@ -39,9 +39,17 @@ For example, it is possible to define the host, port, user and database with the
 
 ## Dump Settings
 
-Dump settings are all optional.
+The `dump` section of the configuration allows to customize how the dump is created. All dump settings are optional.
 
-Available settings:
+Example:
+
+```yaml
+dump:
+    hex_blob: true
+    routines: true
+```
+
+Available parameters:
 
 | Parameter | Type | Default | Description |
 | --- | --- | --- | --- |
@@ -68,14 +76,6 @@ Available settings:
 | **skip_dump_date** | bool | `false` | [MySQL documentation](https://dev.mysql.com/doc/refman/8.0/en/mysqldump.html#option_mysqldump_dump-date) |
 | **skip_triggers** | bool | `false` | [MySQL documentation](https://dev.mysql.com/doc/refman/8.0/en/mysqldump.html#option_mysqldump_triggers) |
 | **skip_tz_utc** | bool | `false` | [MySQL documentation](https://dev.mysql.com/doc/refman/8.0/en/mysqldump.html#option_mysqldump_tz-utc) |
-
-Example:
-
-```yaml
-dump:
-    hex_blob: true
-    routines: true
-```
 
 These settings are **deprecated**:
 
