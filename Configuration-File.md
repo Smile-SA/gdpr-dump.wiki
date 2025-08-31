@@ -208,7 +208,7 @@ List of available properties:
 | **condition** | N | string | `''` | A PHP expression that must evaluate to `true` or `false`. When a condition is set, the value is converted only if the expression evaluates to `true`. |
 | **parameters** | N | array | `{}` | e.g. `min` and `max` for `numberBetween`. Most converters don't accept any parameter. |
 | **unique** | N | bool | `false` | Whether to generate only unique values. May result in a fatal error with converters that can't generate enough unique values. |
-| **cache_key** | N | string | `''` | The generated value will be used by all converters that use the same cache key. |
+| **cache_key** | N | string | `''` | The generated value will be shared with all converters that use the same cache key. |
 | **disabled** | N | bool | `false` | Can be used to disable a converter declared in a parent config file. |
 
 How to use parameters:
