@@ -163,7 +163,7 @@ tables:
 
 ### Filter Propagation
 
-By default, table filters defined with the `where` parameter are automatically propagated to all table dependencies (by following foreign keys).
+By default, table filters are automatically propagated to all table dependencies (by following foreign keys).
 
 This feature can be disabled with the following configuration:
 
@@ -172,8 +172,7 @@ filter_propagation:
     enabled: false
 ```
 
-In some very specific cases, you might want to disable filter propagation for some foreign keys.
-This can be achieved with the following configuration:
+It is also possible to disable filter propagation for a list of foreign keys:
 
 ```yaml
 filter_propagation:
