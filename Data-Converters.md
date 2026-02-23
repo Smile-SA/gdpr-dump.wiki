@@ -563,7 +563,7 @@ tables:
 
 The faker locale can be set in the [configuration file](01-configuration.md#faker-locale) and defaults to `en_US`.
 
-### [chain](../blob/5.x/src/Converter/Converters/Internal/Chain.php)
+### [chain](../blob/5.x/src/Converter/Converters/Chain.php)
 
 This converter executes a list of converters.
 
